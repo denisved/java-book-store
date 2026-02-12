@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                        <h3 class="fw-bold mb-0 text-dark">
+                            <i class="bi bi-person-circle me-2"></i> <span th:text="#{profile.title}">My Profile</span>
+                        </h3>
+                        <a href="/orders/my" class="btn btn-outline-dark rounded-pill btn-sm fw-bold px-3">
+                            <i class="bi bi-clock-history"></i> <span th:text="#{profile.btn.orders}">My Orders</span>
+                        </a>
+                    </div>
+
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 col-form-label text-muted" th:text="#{profile.label.name}">Full Name:</label>
+                        <div class="col-sm-8">
+                            <p class="form-control-plaintext fw-bold fs-5" th:text="${client.name}">John Doe</p>
+                        </div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-4 col-form-label text-muted" th:text="#{profile.label.email}">Email:</label>
+                        <div class="col-sm-8">
+                            <p class="form-control-plaintext fw-bold" th:text="${client.email}">email@example.com</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 row align-items-center bg-light rounded-3 p-3 mx-1">
+                        <label class="col-sm-4 col-form-label fw-bold" th:text="#{profile.label.balance}">Balance:</label>
+                        <div class="col-sm-4">
+                            <p class="form-control-plaintext text-success fw-bold fs-4 mb-0" th:text="'$' + ${client.balance}">$100.00</p>
+                        </div>
+                        <div class="col-sm-4 text-end">
+                            <button type="button" class="btn btn-success rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#depositModal">
+                                <i class="bi bi-plus-lg"></i> <span th:text="#{profile.btn.deposit}">Deposit</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+                        <form action="/profile/delete" method="post"
+                              th:onsubmit="'return confirm(\'' + #{profile.confirm.delete} + '\');'">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-3">
+                                <i class="bi bi-trash"></i> <span th:text="#{profile.btn.delete}">Delete Account</span>
+                            </button>
+                        </form>
+
+                        <a href="/profile/edit" class="btn btn-dark rounded-pill px-4">
+                            <i class="bi bi-pencil-square"></i> <span th:text="#{profile.btn.edit}">Edit Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="depositModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" th:text="#{modal.deposit.title}">Top Up Balance</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/profile/deposit" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="amount" class="form-label" th:text="#{modal.deposit.label}">Enter Amount ($)</label>
+                        <input type="number" step="0.01" min="0.01" class="form-control rounded-pill" id="amount" name="amount"
+                               required th:placeholder="#{modal.deposit.placeholder}">
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal" th:text="#{btn.cancel}">Cancel</button>
+                    <button type="submit" class="btn btn-dark rounded-pill px-4" th:text="#{modal.deposit.submit}">Pay & Deposit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

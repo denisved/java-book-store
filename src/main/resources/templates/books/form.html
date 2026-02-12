@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 th:text="${isEdit} ? #{book.form.edit} : #{book.form.add}">Form</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="${isEdit} ? @{/books/edit/{name}(name=${book.name})} : @{/books/add}"
+                          th:object="${book}" method="post">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.name}">Book Name (Title)</label>
+                                <input type="text" class="form-control" th:field="*{name}"
+                                       th:readonly="${isEdit}"
+                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Error</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.author}">Author</label>
+                                <input type="text" class="form-control" th:field="*{author}"
+                                       th:classappend="${#fields.hasErrors('author')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Error</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.genre}">Genre</label>
+                                <input type="text" class="form-control" th:field="*{genre}"
+                                       th:classappend="${#fields.hasErrors('genre')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}">Error</div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.price}">Price</label>
+                                <input type="number" step="0.01" class="form-control" th:field="*{price}"
+                                       th:classappend="${#fields.hasErrors('price')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Error</div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.pages}">Pages</label>
+                                <input type="number" class="form-control" th:field="*{pages}"
+                                       th:classappend="${#fields.hasErrors('pages')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}">Error</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.age}">Age Group</label>
+                                <select class="form-select" th:field="*{ageGroup}">
+                                    <option th:each="group : ${ageGroups}"
+                                            th:value="${group}" th:text="${group}"></option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{book.form.label.language}">Language</label>
+                                <select class="form-select" th:field="*{language}">
+                                    <option th:each="lang : ${languages}"
+                                            th:value="${lang}" th:text="${lang}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{book.form.label.characteristics}">Characteristics</label>
+                            <input type="text" class="form-control" th:field="*{characteristics}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{book.form.label.description}">Description</label>
+                            <textarea class="form-control" rows="3" th:field="*{description}"
+                                      th:classappend="${#fields.hasErrors('description')} ? 'is-invalid' : ''"></textarea>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Error</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{book.form.label.date}">Publication Date</label>
+                            <input type="date" class="form-control" th:field="*{publicationDate}"
+                                   th:classappend="${#fields.hasErrors('publicationDate')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('publicationDate')}" th:errors="*{publicationDate}">Error</div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <a href="/books" class="btn btn-secondary me-2" th:text="#{btn.cancel}">Cancel</a>
+                            <button type="submit" class="btn btn-success" th:text="#{btn.save}">Save Book</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

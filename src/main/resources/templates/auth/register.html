@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i> <span th:text="${error}">Error message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold" th:text="#{register.title}">Create Account</h3>
+                        <p class="text-muted">Join us today</p>
+                    </div>
+
+                    <form th:action="@{/auth/register}" th:object="${clientDTO}" method="post">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-bold small" th:text="#{register.label.name}">Full Name</label>
+                            <input type="text" class="form-control rounded-pill px-3" id="name" th:field="*{name}"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                                   th:placeholder="#{register.placeholder.name}">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name Error</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold small" th:text="#{register.label.email}">Email</label>
+                            <input type="text" class="form-control rounded-pill px-3" id="email" th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                   th:placeholder="#{register.placeholder.email}">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email Error</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold small" th:text="#{register.label.password}">Password</label>
+                            <input type="password" class="form-control rounded-pill px-3" id="password" th:field="*{password}"
+                                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password Error</div>
+                        </div>
+
+                        <input type="hidden" name="balance" value="0.0">
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dark rounded-pill py-2 fw-bold" th:text="#{register.btn.submit}">Register</button>
+                        </div>
+
+                        <div class="mt-4 text-center">
+                            <small class="text-muted">
+                                <span th:text="#{register.footer.text}">Already have an account?</span>
+                                <a href="/auth/login" class="text-decoration-none fw-bold text-dark" th:text="#{register.footer.link}">Login here</a>
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">
+            <span th:text="#{basket.title}">Your Shopping Basket</span>
+        </h2>
+
+        <form th:if="${!basket.items.empty}" th:action="@{/basket/clear}" method="post"
+              th:onsubmit="'return confirm(\'' + #{basket.confirm.clear} + '\');'">
+            <button type="submit" class="btn btn-outline-danger rounded-pill px-3">
+                <i class="bi bi-trash3"></i> <span th:text="#{basket.btn.clear}">Clear Basket</span>
+            </button>
+        </form>
+    </div>
+
+    <div th:if="${basket.items.empty}" class="text-center py-5 bg-light rounded-3 shadow-sm">
+        <h3 class="text-muted mb-3" th:text="#{basket.empty.message}">Your basket is empty.</h3>
+        <a href="/books" class="btn btn-dark rounded-pill px-4" th:text="#{basket.empty.link}">Go shopping!</a>
+    </div>
+
+    <div th:if="${!basket.items.empty}" class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                <tr>
+                    <th class="ps-4 py-3" th:text="#{basket.table.book}">Book</th>
+                    <th class="py-3" th:text="#{basket.table.price}">Price</th>
+                    <th class="py-3" th:text="#{basket.table.quantity}">Quantity</th>
+                    <th class="py-3" th:text="#{basket.table.total}">Total</th>
+                    <th class="text-end pe-4 py-3" th:text="#{basket.table.action}">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${basket.items}">
+                    <td class="ps-4 fw-bold" th:text="${item.book.name}">Book Name</td>
+                    <td class="text-muted" th:text="'$' + ${item.book.price}">$10.00</td>
+
+                    <td>
+                        <form th:action="@{/basket/update}" method="post" class="d-flex align-items-center">
+                            <input type="hidden" name="bookId" th:value="${item.book.id}">
+
+                            <div class="input-group input-group-sm" style="width: 120px;">
+                                <input type="number" name="quantity" class="form-control text-center"
+                                       min="1" th:value="${item.quantity}">
+                                <button type="submit" class="btn btn-outline-secondary" th:title="#{basket.tooltip.update}">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </td>
+
+                    <td class="fw-bold" th:text="'$' + ${item.book.price * item.quantity}">$10.00</td>
+
+                    <td class="text-end pe-4">
+                        <form th:action="@{/basket/remove}" method="post">
+                            <input type="hidden" name="bookId" th:value="${item.book.id}">
+                            <button type="submit" class="btn btn-danger btn-sm rounded-circle shadow-sm" style="width: 32px; height: 32px;">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr class="bg-light fw-bold fs-5">
+                    <td colspan="3" class="text-end py-3" th:text="#{basket.total.grand}">Grand Total:</td>
+                    <td colspan="2" class="py-3 ps-3 text-dark" th:text="'$' + ${#aggregates.sum(basket.items.![book.price * quantity])}">$0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:if="${!basket.items.empty}" class="d-flex justify-content-end mt-4">
+        <form action="/orders/place" method="post">
+            <button type="submit" class="btn btn-dark btn-lg rounded-pill px-5 shadow-sm" th:text="#{basket.btn.checkout}">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

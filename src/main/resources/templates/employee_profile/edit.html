@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold text-center mb-4" th:text="#{employee.edit.title}">Edit Profile</h4>
+
+                    <form th:action="@{/employee/profile/update}" th:object="${employee}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small" th:text="#{employee.label.name}">Full Name</label>
+                            <input type="text" class="form-control rounded-pill px-3" th:field="*{name}"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name Error</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small" th:text="#{employee.label.email}">Email</label>
+                            <input type="email" class="form-control rounded-pill px-3 bg-light" th:field="*{email}" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small" th:text="#{employee.label.phone}">Phone</label>
+                            <input type="text" class="form-control rounded-pill px-3" th:field="*{phone}"
+                                   th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''"
+                                   th:placeholder="#{employee.placeholder.phone}">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">Invalid phone format</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="birthDate" class="form-label fw-bold small" th:text="#{employee.label.birthDate}">Birth Date</label>
+                            <input type="date" class="form-control rounded-pill px-3" id="birthDate" th:field="*{birthDate}"
+                                   th:classappend="${#fields.hasErrors('birthDate')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback ps-3" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}">Date error</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small" th:text="#{employee.label.newPassword}">New Password</label>
+                            <input type="password" class="form-control rounded-pill px-3" th:field="*{password}"
+                                   th:placeholder="#{employee.placeholder.password}">
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a href="/employee/profile" class="btn btn-outline-secondary rounded-pill px-4" th:text="#{btn.cancel}">Cancel</a>
+                            <button type="submit" class="btn btn-dark rounded-pill px-4" th:text="#{btn.save}">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

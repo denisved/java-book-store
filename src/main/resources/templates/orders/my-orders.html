@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5 mb-5">
+    <h2>
+        <i class="bi bi-clock-history"></i> <span th:text="#{orders.history.title}">My Order History</span>
+    </h2>
+
+    <div th:if="${orders.empty}" class="alert alert-info mt-3">
+        <span th:text="#{orders.empty.message}">You haven't placed any orders yet.</span>
+        <a href="/books" th:text="#{orders.empty.link}">Go to catalog</a>.
+    </div>
+
+    <div th:each="order : ${orders}" class="card mb-4 shadow-sm mt-3">
+        <div class="card-header d-flex justify-content-between align-items-center"
+             th:classappend="${order.status.name() == 'PENDING' ? 'bg-warning bg-opacity-25' : (order.status.name() == 'COMPLETED' ? 'bg-success text-white' : 'bg-secondary text-white')}">
+            <div>
+                <strong>
+                    <span th:text="#{orders.number}">Order</span> #<span th:text="${order.id}"></span>
+                </strong>
+                <span th:text="#{orders.from}">from</span>
+                <span th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">Date</span>
+            </div>
+            <span class="badge bg-dark" th:text="${order.status}">STATUS</span>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-sm table-borderless">
+                <thead>
+                <tr class="text-muted border-bottom">
+                    <th th:text="#{orders.table.book}">Book</th>
+                    <th th:text="#{orders.table.quantity}">Quantity</th>
+                    <th class="text-end" th:text="#{orders.table.price}">Price</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${order.bookItems}">
+                    <td>
+                        <span class="fw-bold" th:text="${item.bookName}">Book Name</span>
+                        <br>
+                        <small class="text-muted" th:text="${item.bookAuthor}">Author</small>
+                    </td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td class="text-end" th:text="'$' + ${item.price}">$10.00</td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr class="border-top">
+                    <td colspan="2" class="text-end fw-bold" th:text="#{orders.total} + ':'">Total:</td>
+                    <td class="text-end fw-bold fs-5" th:text="'$' + ${order.price}">$100.00</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>

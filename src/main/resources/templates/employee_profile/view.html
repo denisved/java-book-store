@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head-content}"></head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-person-badge fs-1 text-dark"></i>
+                        </div>
+                        <h3 class="fw-bold" th:text="#{employee.profile.title}">Employee Profile</h3>
+                    </div>
+
+                    <div class="mb-3 border-bottom pb-2">
+                        <small class="text-muted text-uppercase fw-bold" th:text="#{employee.label.name}">Name</small>
+                        <p class="fs-5 fw-bold text-dark mb-0" th:text="${employee.name}">Name</p>
+                    </div>
+
+                    <div class="mb-3 border-bottom pb-2">
+                        <small class="text-muted text-uppercase fw-bold" th:text="#{employee.label.email}">Email</small>
+                        <p class="fs-5 text-dark mb-0" th:text="${employee.email}">Email</p>
+                    </div>
+
+                    <div class="mb-3 border-bottom pb-2">
+                        <small class="text-muted text-uppercase fw-bold" th:text="#{employee.label.phone}">Phone</small>
+                        <p class="fs-5 text-dark mb-0" th:text="${employee.phone}">Phone</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <small class="text-muted text-uppercase fw-bold" th:text="#{employee.label.birthDate}">Birth Date</small>
+                        <p class="fs-5 text-dark mb-0" th:text="${employee.birthDate}">Date</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <form action="/employee/profile/delete" method="post"
+                              th:onsubmit="'return confirm(\'' + #{employee.confirm.delete} + '\');'">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-4">
+                                <i class="bi bi-trash"></i> <span th:text="#{employee.btn.delete}">Delete</span>
+                            </button>
+                        </form>
+
+                        <a href="/employee/profile/edit" class="btn btn-dark rounded-pill px-5">
+                            <i class="bi bi-pencil-square"></i> <span th:text="#{employee.btn.edit}">Edit Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/header :: scripts}"></div>
+
+</body>
+</html>
